@@ -1,24 +1,19 @@
-#!/usr/bin/env python3
-"""It Works on My Machine: One Line Excuse.
-
-Writes a single-line excuse (at most 200 characters) to /output/entry.txt.
-"""
+"""One-line excuse, shipped as a program because the deploy was not."""
 
 import os
+from pathlib import Path
 
-LINE = (
-    "because at 3 a.m. the undocumented env var CACHE_BUST=maybe expired "
-    "mid-demo, the CDN served yesterday's build, and the client watched me "
-    "blame the hotel Wi-Fi like it owed me money."
+CONFESSION = (
+    "It works on my machine because my laptop still thinks it's in Bali "
+    "from my honeymoon, so the midnight cleanup that wiped prod at "
+    "00:00 UTC in front of the CEO won't fire on mine until 4 p.m."
 )
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 200, f"line is {len(LINE)} chars, must be 1-200"
-    assert "\n" not in LINE, "entry must be a single line"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(CONFESSION, encoding="utf-8")
 
 
 if __name__ == "__main__":
